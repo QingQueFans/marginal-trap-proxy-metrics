@@ -1,0 +1,58 @@
+[
+  {
+    "eps": 3.0,
+    "K": 10,
+    "rout": 0.86875,
+    "both_giant": 0.86875,
+    "same_non": 0.0
+  },
+  {
+    "eps": 3.0,
+    "K": 20,
+    "rout": 0.9640625,
+    "both_giant": 0.9640625,
+    "same_non": 0.0
+  },
+  {
+    "eps": 3.0,
+    "K": 30,
+    "rout": 0.9828125,
+    "both_giant": 0.9828125,
+    "same_non": 0.0
+  },
+  {
+    "eps": 3.0,
+    "K": 40,
+    "rout": 1.0,
+    "both_giant": 1.0,
+    "same_non": 0.0
+  },
+  {
+    "eps": 4.0,
+    "K": 10,
+    "rout": 0.9265625,
+    "both_giant": 0.9265625,
+    "same_non": 0.0
+  },
+  {
+    "eps": 4.0,
+    "K": 20,
+    "rout": 1.0,
+    "both_giant": 1.0,
+    "same_non": 0.0
+  },
+  {
+    "eps": 4.0,
+    "K": 30,
+    "rout": 0.978125,
+    "both_giant": 0.978125,
+    "same_non": 0.0
+  },
+  {
+    "eps": 4.0,
+    "K": 40,
+    "rout": 1.0,
+    "both_giant": 1.0,
+    "same_non": 0.0
+  }
+]

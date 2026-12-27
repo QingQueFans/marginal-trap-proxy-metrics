@@ -1,0 +1,56 @@
+[
+  {
+    "K": 3,
+    "method": "random",
+    "val": 26.85,
+    "regret": 15.149999999999999
+  },
+  {
+    "K": 3,
+    "method": "\u70b9\u8986\u76d6\u8d2a\u5fc3",
+    "val": 36.0,
+    "regret": 6.0
+  },
+  {
+    "K": 3,
+    "method": "\u7aef\u70b9\u8986\u76d6\u8d2a\u5fc3",
+    "val": 41.0,
+    "regret": 1.0
+  },
+  {
+    "K": 4,
+    "method": "random",
+    "val": 31.475,
+    "regret": 13.524999999999999
+  },
+  {
+    "K": 4,
+    "method": "\u70b9\u8986\u76d6\u8d2a\u5fc3",
+    "val": 36.0,
+    "regret": 9.0
+  },
+  {
+    "K": 4,
+    "method": "\u7aef\u70b9\u8986\u76d6\u8d2a\u5fc3",
+    "val": 43.0,
+    "regret": 2.0
+  },
+  {
+    "K": 5,
+    "method": "random",
+    "val": 34.825,
+    "regret": 12.174999999999997
+  },
+  {
+    "K": 5,
+    "method": "\u70b9\u8986\u76d6\u8d2a\u5fc3",
+    "val": 40.0,
+    "regret": 7.0
+  },
+  {
+    "K": 5,
+    "method": "\u7aef\u70b9\u8986\u76d6\u8d2a\u5fc3",
+    "val": 45.0,
+    "regret": 2.0
+  }
+]
