@@ -54,20 +54,20 @@ python exp11_interp_test.py        # < 1 分钟
 | I | 边际相关 / WS / 置信区间 | `exp1_giant_threshold.py` | `giant_threshold.json` | ✅ 0.798 / 0.863 / 0.2% / 20.0% |
 | II | κ 随 K | `exp10_table2_kappa.py` | `giant_threshold.json` | ✅ 19.2 / 19.0 / 5.0 / 3.9 / 2.0% |
 | III | 定理 2（64 查询） | `exp7_bound_general.py` + `exp8_second_dataset.py` | `bound_general.json`, `theorem2_second.json` | ✅ |
-| IV | 定理 3（120 查询） | `exp9_table4.py` | `table4_consistent.json`（论文所用值） | ⚠ 见注 1 |
+| IV | 定理 3（120 查询） | `exp9_table4.py` | `table4_consistent.json`（对应论文 Table IV） | ⚠ 见注 1 |
 | V | 覆盖 vs 连通性 | `exp2_antiproxy.py` | `antiproxy.json` | ✅ −0.284 / −0.206 / −0.199 / −0.228 / −0.330 |
 | VI | 帧间距 / 内部连通 | `exp11_interp_test.py` + `exp5_identity.py` | `interp_test.json`, `identity_condition.json` | ✅ 0.313 / 0.079 / 0.039；2% / 85% / 100% |
-| VII | 定理 4 条件验证 | `exp5_identity.py` + 长版表 19 实验 | `identity_condition.json` | ⚠ 见注 2 |
+| VII | 定理 4 条件验证 | `exp5_identity.py` + 早期扩展实验（Table 19） | `identity_condition.json` | ⚠ 见注 2 |
 | VIII | 次模性 | `exp3_submodular.py` | `submodular_faithful.json` | ✅ 0.0% 违反；贪心比 0.974 / 0.976 / 0.956 |
 | IX | 选择遗憾 | `exp4_regret.py` | `regret.json` | ✅ 25.9–36.1% / 14.3–20.0% / 2.4–4.4% / 40.4–42.9% |
 
 ### 注 1（表 IV）
 
-论文表 IV 的数值来自 `results/table4_consistent.json`。`exp9_table4.py` 用同一套定义重跑（120 个随机点对、15 次重复），**方法与结论一致**（Σπ(c)² 逼近 Rout、πmax² ≤ Rout ≤ πmax、g 系统性高估 πmax），但数值因随机抽样不同而在小数点后两位有差异。两个相关脚本 `simpson_theorem2.py` / `simpson_theorem3.py` 定义的 π 略有不同（多分量锚点是否计入），论文最终采用 `table4_consistent.json` 的口径。
+Table IV 的数值来自 `results/table4_consistent.json`。`exp9_table4.py` 用同一套定义重跑（120 个随机点对、15 次重复），**方法与结论一致**（Σπ(c)² 逼近 Rout、πmax² ≤ Rout ≤ πmax、g 系统性高估 πmax），但数值因随机抽样不同而在小数点后两位有差异。两个相关脚本 `simpson_theorem2.py` / `simpson_theorem3.py` 定义的 π 略有不同（多分量锚点是否计入），本仓库采用 `table4_consistent.json` 的口径。
 
 ### 注 2（表 VII）
 
-表 VII 的"选中终点 ∈ C(s₀)"与"等式误差"两列来自长版论文的表 19 实验，该实验同时统计了未选中终点。生成脚本未单独保留；`identity_condition.json` 给出同一现象的另一侧证据：插值 ×1/×2 时等式误差非零（13.0 / 1.37），×4/×8 时归零。**条件判据不变**。
+表 VII 的"选中终点 ∈ C(s₀)"与"等式误差"两列来自早期扩展实验（Table 19），该实验同时统计了未选中终点。生成脚本未单独保留；`identity_condition.json` 给出同一现象的另一侧证据：插值 ×1/×2 时等式误差非零（13.0 / 1.37），×4/×8 时归零。**条件判据不变**。
 
 ## 五、关键实现约定
 
