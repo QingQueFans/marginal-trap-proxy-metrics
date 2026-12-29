@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""一般查询集下的分解：可达率 = P(两锚点同在巨块) + P(两锚点同在一个非巨块分量)"""
+"""Decomposition for general query sets: routability = P(both anchors in the giant component) + P(both anchors in the same non-giant component)."""
 from __future__ import annotations
 import sys
 from pathlib import Path
@@ -35,7 +35,7 @@ def decompose(sel,eps,Q):
     return dict(both_giant=both_giant/Qn, same_non=same_non/Qn, rout=rout/Qn,
                 giant=float(sizes[gid]/m), ncomp=int(len(sizes)))
 
-print(f"{'eps':>4} {'K':>3} {'可达率':>8} {'P(同巨块)':>10} {'P(同非巨块)':>12} {'等式误差':>9} {'分量数':>7}")
+print(f"{'eps':>4} {'K':>3} {'routable':>8} {'P(same giant)':>10} {'P(same non-giant)':>12} {'identity err':>9} {'components':>7}")
 rows=[]
 for eps in (0.5,0.6):
     for K in (5,10,20,30):

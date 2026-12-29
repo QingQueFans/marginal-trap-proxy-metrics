@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Table II: 可判别性指数 κ 随 K 的变化（由 giant_threshold.json 直接汇总）。"""
+"""Table II: discriminability index kappa versus K (summarized from giant_threshold.json)."""
 import json
 from pathlib import Path
 import numpy as np

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""噪声鲁棒性：加高斯噪声后，核心结论是否保持"""
+"""Noise robustness: do the main conclusions survive Gaussian noise?"""
 from __future__ import annotations
 import json, sys
 from pathlib import Path
@@ -19,7 +19,7 @@ def densify(J,m):
         for d in range(J.shape[2]): out[i,:,d]=np.interp(t,idx,J[i,:,d])
     return out
 Jd=densify(J,8)
-print(f"{'σ':>6} {'可达':>6} {'端点覆盖':>9} {'差':>7} {'覆盖WS':>8} {'巨块WS':>8} {'ρ(覆盖,巨块)':>13}")
+print(f"{'sigma':>6} {'routable':>6} {'endpoint cov':>9} {'diff':>7} {'cov WS':>8} {'giant WS':>8} {'rho(cov,giant)':>13}")
 rows=[]
 rng=np.random.default_rng(0)
 for sigma in (0.0,0.01,0.03,0.10,0.30):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""检验：等式成立 iff 轨迹自身全连通"""
+"""Test: the identity holds iff every trajectory is internally connected."""
 from __future__ import annotations
 import json, sys
 from pathlib import Path
@@ -36,16 +36,16 @@ def identity_err(Z,eps,K=10,reps=30):
         ok=sum(bool({lab[j] for j in tree.query_ball_point(Z[i,0],eps)} & {lab[j] for j in tree.query_ball_point(Z[i,-1],eps)}) for i in range(n))
         errs.append(abs(ok-ec))
     return np.mean(errs)
-print(f"{'配置':>18} {'连通率':>8} {'等式误差':>10}")
+print(f"{'config':>18} {'connectivity':>8} {'identity error':>10}")
 rows=[]
-# 不同插值倍数
+# different interpolation factors
 for m in (1,2,4,8):
     Jd=densify(J,m) if m>1 else J
     flat=Jd.reshape(-1,7); Z=(Jd-flat.mean(0))/flat.std(0)
     cf=conn_frac(Z,0.5); er=identity_err(Z,0.5)
-    print(f"{'插值×'+str(m):>18} {cf*100:7.0f}% {er:10.3f}")
+    print(f"{'interp x'+str(m):>18} {cf*100:7.0f}% {er:10.3f}")
     rows.append(dict(config=f"interp{m}",conn=float(cf),err=float(er)))
-# 不同噪声
+# different noise levels
 rng=np.random.default_rng(1)
 Jd=densify(J,8)
 for sigma in (0.0,0.005,0.01,0.02,0.03,0.05,0.1):

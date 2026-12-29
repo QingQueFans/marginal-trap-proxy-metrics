@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""定理 2 在第二数据集上的验证"""
+"""Verification of Theorem 2 on the second dataset."""
 from __future__ import annotations
 import json, sys
 from pathlib import Path
@@ -30,7 +30,7 @@ def dec(sel,eps):
         if gid in ca and gid in cb: bg+=1
         elif ok: sn+=1
     return bg/len(Q), sn/len(Q), rt/len(Q)
-print(f"{'eps':>4} {'K':>3} {'可达率':>8} {'P(同巨块)':>10} {'P(同非巨块)':>12} {'误差':>8}")
+print(f"{'eps':>4} {'K':>3} {'routable':>8} {'P(same giant)':>10} {'P(same non-giant)':>12} {'error':>8}")
 rows=[]
 for eps in (3.0,4.0):
     for K in (10,20,30,40):

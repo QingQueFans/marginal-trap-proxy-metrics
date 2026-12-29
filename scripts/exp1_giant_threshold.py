@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""巨块比的可操作阈值：给定"要求可达率≥r"，需要巨块比多大？"""
+"""Operating threshold of the giant-component fraction: given a required routability >= r, how large must the giant-component fraction be?"""
 from __future__ import annotations
 import json, sys
 from pathlib import Path
@@ -20,10 +20,10 @@ def metrics(sel,eps):
     W=csr_matrix((np.ones(len(pr)),(pr[:,0],pr[:,1])),shape=(m,m))
     _,lab=connected_components(W+W.T,directed=False)
     sizes=np.bincount(lab); giant=sizes.max()/m
-    # 起点分量（所有示教起点相同 → 取第一条的起点）
+    # start component (all demonstrations share the same start, so use the first one)
     st=tree.query_ball_point(Z[0,0],eps)
     cstart=lab[st[0]] if st else -1
-    # 终点落在起点分量的比例
+    # fraction of endpoints that fall in the start component
     ok=0; ep_in=0
     for i in range(n):
         lb={lab[j] for j in tree.query_ball_point(Z[i,-1],eps)}
@@ -39,7 +39,7 @@ for eps in (0.4,0.5,0.6):
         for _ in range(40):
             r=metrics(list(rng.choice(n,K,replace=False)),eps); r.update(eps=eps,K=K); rows.append(r)
 json.dump(rows,open(OUT/"giant_threshold.json","w"),indent=2)
-print(f"{'eps':>4} {'目标':>5} {'最优τ':>7} {'命中率':>7} {'覆盖率':>7} {'F1':>6}")
+print(f"{'eps':>4} {'target':>5} {'best tau':>7} {'hit rate':>7} {'coverage':>7} {'F1':>6}")
 for eps in (0.4,0.5,0.6):
     sub=[r for r in rows if r["eps"]==eps]
     g=np.array([r["giant"] for r in sub]); y=np.array([r["rout"] for r in sub])/n

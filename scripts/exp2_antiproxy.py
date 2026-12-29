@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Table V: 点覆盖率与巨块比在层内的负相关（150 子集/档，ε=0.5）。"""
+"""Table V: negative within-stratum correlation between point coverage and giant-component fraction (150 subsets per level, eps=0.5)."""
 import json, sys
 from pathlib import Path
 import numpy as np

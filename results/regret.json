@@ -7,13 +7,13 @@
   },
   {
     "K": 3,
-    "method": "\u70b9\u8986\u76d6\u8d2a\u5fc3",
+    "method": "point-coverage greedy",
     "val": 36.0,
     "regret": 6.0
   },
   {
     "K": 3,
-    "method": "\u7aef\u70b9\u8986\u76d6\u8d2a\u5fc3",
+    "method": "endpoint-coverage greedy",
     "val": 41.0,
     "regret": 1.0
   },
@@ -25,13 +25,13 @@
   },
   {
     "K": 4,
-    "method": "\u70b9\u8986\u76d6\u8d2a\u5fc3",
+    "method": "point-coverage greedy",
     "val": 36.0,
     "regret": 9.0
   },
   {
     "K": 4,
-    "method": "\u7aef\u70b9\u8986\u76d6\u8d2a\u5fc3",
+    "method": "endpoint-coverage greedy",
     "val": 43.0,
     "regret": 2.0
   },
@@ -43,13 +43,13 @@
   },
   {
     "K": 5,
-    "method": "\u70b9\u8986\u76d6\u8d2a\u5fc3",
+    "method": "point-coverage greedy",
     "val": 40.0,
     "regret": 7.0
   },
   {
     "K": 5,
-    "method": "\u7aef\u70b9\u8986\u76d6\u8d2a\u5fc3",
+    "method": "endpoint-coverage greedy",
     "val": 45.0,
     "regret": 2.0
   }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""数据加载。占位 predictor_check 的最小接口（只保留 load()）。"""
+"""Data loading. Minimal interface of the original predictor_check (load() only)."""
 from __future__ import annotations
 from pathlib import Path
 import numpy as np
@@ -12,7 +12,7 @@ H5_SECOND = DATA / "joint_trajectory_dataset.hdf5"
 
 
 def load():
-    """主数据集：48 条 Franka 示教，52 帧/条，7 关节（已 z-score 归一化前的原始角度）。"""
+    """Main dataset: 48 Franka demonstrations, 52 frames each, 7 joints (raw angles before z-score normalization)."""
     import h5py
     with h5py.File(H5_MAIN, "r") as f:
         names = sorted(f["data"].keys())
@@ -22,7 +22,7 @@ def load():
 
 
 def load_second():
-    """第二数据集：72 条，16 帧/条。"""
+    """Second dataset: 72 demonstrations, 16 frames each."""
     import h5py
     with h5py.File(H5_SECOND, "r") as f:
         keys = sorted(f["data"].keys(), key=lambda s: int(s.split("_")[1]))

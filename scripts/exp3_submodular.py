@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""忠实图上次模性是否成立？端点覆盖率是覆盖函数，应当次模"""
+"""Does submodularity hold on the faithful graph? Endpoint coverage is a coverage function and should be submodular."""
 from __future__ import annotations
 import json, sys, itertools
 from pathlib import Path
@@ -18,7 +18,7 @@ def densify(J,m):
     return out
 Jd=densify(J,8); flat=Jd.reshape(-1,7); Z=(Jd-flat.mean(0))/flat.std(0)
 ENDP=Z[:,-1]; EPS=0.5
-# 端点覆盖函数：f(S) = 被 S 中某条示教端点 ε 覆盖的端点数
+# endpoint coverage: f(S) = number of endpoints within eps of an endpoint of a demonstration in S
 def f(S):
     if not S: return 0.0
     pts=Z[list(S)].reshape(-1,7)
@@ -33,9 +33,9 @@ for _ in range(400):
     marg_S=f(S|{e})-f(S); marg_SA=f(S|A|{e})-f(S|A)
     tot+=1
     if marg_SA > marg_S+1e-9: viol+=1
-print(f"端点覆盖函数的次模性违反: {viol}/{tot} ({viol/tot*100:.1f}%)")
+print(f"submodularity violations of endpoint coverage: {viol}/{tot} ({viol/tot*100:.1f}%)")
 
-# 贪心 vs 穷举最优（K 小）
+# greedy vs exhaustive optimum (small K)
 def greedy_ep(K):
     S=[]
     for _ in range(K):
@@ -46,7 +46,7 @@ def greedy_ep(K):
             if v>bv: best,bv=c,v
         S.append(best)
     return S
-print(f"\n{'K':>3} {'贪心':>6} {'穷举最优':>9} {'比值':>7}")
+print(f"\n{'K':>3} {'greedy':>6} {'optimum':>9} {'ratio':>7}")
 res=[]
 for K in (2,3,4):
     g=f(greedy_ep(K))

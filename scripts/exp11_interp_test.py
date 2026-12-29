@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""插值加密轨迹：连通率与可达率如何变化"""
+"""Interpolated trajectories: how connectivity and routability change."""
 from __future__ import annotations
 import json, sys
 from pathlib import Path
@@ -31,6 +31,6 @@ for m in (1,2,4,8):
     for eps in (0.5,0.8):
         conn=sum(1 for i in range(n) if nc(Z[i],eps)==1)
         row[f"conn_{eps}"]=float(conn/n)
-        print(f"插值×{m}: 帧间距 {sp:.3f}  轨迹自身连通率 @ε={eps}: {conn/n*100:5.0f}%")
+        print(f"interp x{m}: frame spacing {sp:.3f}  trajectory connectivity @eps={eps}: {conn/n*100:5.0f}%")
     res.append(row)
 json.dump(res,open(OUT/"interp_test.json","w"),indent=2)
